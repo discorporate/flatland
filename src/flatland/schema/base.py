@@ -595,11 +595,8 @@ class Element:
         else:
             pairs = []
         if self.children_flattenable:
-            pairs.extend(
-                (e.flattened_name(sep), value(e))
-                for e in self.all_children
-                if e.flattenable
-            )
+            for e in self.children:
+                pairs.extend(e.flatten(sep, value))
         return pairs
 
     def set(self, obj):

@@ -520,6 +520,28 @@ def test_joined_string_flat():
         assert from_flat.value == from_set.value
 
 
+def test_joined_string_nested_flat():
+    # the parent must respect children_flattenable = False of JoinedString:
+    # only the joined representation is flattened, not the individual members.
+    schema = Dict.named("d").of(
+        String.named("before"),
+        JoinedString.named("js").of(Integer),
+        String.named("after"),
+    )
+    value = {"before": "x", "js": [1, 2, 3], "after": "y"}
+    flat = [("d_before", "x"), ("d_js", "1,2,3"), ("d_after", "y")]
+
+    from_set = schema(value)
+    assert from_set.flatten() == flat
+    from_flat = schema.from_flat(flat)
+    assert from_flat.flatten() == flat
+    assert from_flat.value == from_set.value
+
+    # also if the JoinedString is nested more deeply
+    outer = Dict.named("o").of(schema)
+    assert outer({"d": value}).flatten() == [("o_" + k, v) for k, v in flat]
+
+
 def test_joined_string_regex():
     schema = JoinedString.using(separator=", ", separator_regex=re.compile("X*,X*"))
     el = schema("abc")
