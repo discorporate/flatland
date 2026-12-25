@@ -11,5 +11,7 @@ as a means for tracing and logging flatland activity during development.
 
 
 .. autodata:: flatland.signals.element_set
+   :no-value:
 
 .. autodata:: flatland.signals.validator_validated
+   :no-value:
