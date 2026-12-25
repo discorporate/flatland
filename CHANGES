@@ -1,6 +1,19 @@
 Changes
 =======
 
+Release 1.0.1 (not released yet)
+--------------------------------
+
+Fixes:
+
+- flatten: respect children_flattenable of nested elements, #85
+
+Other changes:
+
+- add support for Python 3.15
+- docs: make the build reproducible, #86
+
+
 Release 1.0.0 (2026-02-08)
 --------------------------
 
