@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [master]
+    tags: ['[0-9]*']  # a release, see the release and pypi jobs
   pull_request:
     branches: [master]
 
@@ -37,3 +38,51 @@ jobs:
     - name: Run doctests
       run: |
         sphinx-build -b doctest docs/source docs/build
+
+  release:
+    # Build the packages and draft the GitHub release.
+    if: ${{ startsWith(github.ref, 'refs/tags/') }}
+    needs: [test]
+
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+
+    uses: ./.github/workflows/release.yml
+
+  pypi:
+    # Upload the packages built by the release job to PyPI. This can not live in
+    # release.yml, see there.
+    #
+    # One-time setup (no API token needed):
+    #  - on pypi.org, add a trusted publisher to the "flatland" project:
+    #    owner "discorporate", repository "flatland", workflow "ci.yml",
+    #    environment "pypi".
+    #  - in the repository settings, create the "pypi" environment with required
+    #    reviewers, so that this irreversible upload waits for an approval.
+    if: ${{ startsWith(github.ref, 'refs/tags/') }}
+    needs: [release]
+
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+
+    environment:
+      name: pypi
+      url: https://pypi.org/project/flatland/${{ github.ref_name }}
+
+    permissions:
+      id-token: write  # trusted publishing
+
+    steps:
+    - name: Get the packages built by the release job
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+      with:
+        name: dist
+        path: dist
+
+    - name: What we are about to upload
+      run: ls -l dist/
+
+    - name: Upload to PyPI
+      uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
