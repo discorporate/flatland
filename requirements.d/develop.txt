@@ -2,7 +2,7 @@ tox
 pytest
 babel
 Sphinx
-Genshi
+Genshi>=0.7.12  # older versions fail on Python 3.15
 blinker
 build
 black==26.10.1
