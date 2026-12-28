@@ -133,9 +133,8 @@ jobs:
         The packages have a [build provenance attestation](https://github.com/discorporate/flatland/attestations),
         verifiable with \`gh attestation verify --repo discorporate/flatland <file>\`.
 
-        The attestation is also attached as a [sigstore](https://www.sigstore.dev/)
-        bundle \`<file>.sigstore.jsonl\`, so it can be verified offline and without a
-        GitHub token, e.g. with cosign:
+        The attestation is also attached as a [sigstore](https://www.sigstore.dev/) bundle \`<file>.sigstore.jsonl\`,
+        so it can be verified offline and without a GitHub token, e.g. with cosign:
 
         \`\`\`
         cosign verify-blob flatland-$TAG.tar.gz \\
