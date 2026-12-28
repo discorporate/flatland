@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -e
+
 (cd docs/source && make clean)
 (cd docs/source && make html)
 (cd docs/source && make text)

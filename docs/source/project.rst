@@ -42,6 +42,35 @@ library used internally at Virtuous, Inc.  The Genshi filter support was
 donated to the Flatland project by Virtuous.
 
 
+Making a Release
+----------------
+
+* If the translations were changed, run ``make compile-messages`` and commit the
+  ``*.mo`` files.
+* Update ``CHANGES`` and commit it to the master branch.
+* Create a signed, annotated tag and push it::
+
+    git tag -s 1.2.3 -m "release 1.2.3"
+    git push upstream 1.2.3
+
+The rest is automated, see ``.github/workflows/ci.yml`` and ``release.yml``:
+
+* The tests are run for the tagged commit.
+* The sdist and the wheel are built, checked and attested, and a **draft** GitHub
+  release is created with them.
+* The upload to PyPI waits for a maintainer's approval. Check the packages in the
+  draft release before approving, the upload can not be undone.
+
+Finally, review the notes of the draft release and publish it.
+
+If something fails before the upload to PyPI, delete the draft release and the
+tag, fix the problem and create the tag again.
+
+The provenance of a package can be verified with::
+
+    gh attestation verify --repo discorporate/flatland flatland-1.2.3.tar.gz
+
+
 Documentation Todo List
 -----------------------
 

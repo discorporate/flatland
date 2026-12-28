@@ -19,4 +19,4 @@ compile-messages:
 tip-sdist: compile-messages
 	scripts/sdist
 
-# release is now done by invoking scripts/sign-upload-pypi 1.2.3 [test] after creating the sdist.
+# releases are done by pushing a tag, see "Making a Release" in docs/source/project.rst.
